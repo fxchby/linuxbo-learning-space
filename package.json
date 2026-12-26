@@ -1,0 +1,17 @@
+{
+  "name": "linuxbo-learning-space",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Linuxbo学习空间 — 编程、AI、网络与 LaTeX 个人学习知识库",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "serve": "npx --yes serve dist -l 4173"
+  },
+  "dependencies": {
+    "gray-matter": "^4.0.3",
+    "highlight.js": "^11.11.1",
+    "katex": "^0.16.21",
+    "marked": "^15.0.7"
+  }
+}

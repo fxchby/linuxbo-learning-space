@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>文章归档 · Linuxbo学习空间</title>
+  <meta name="description" content="Linuxbo学习空间 全部学习笔记时间线归档" />
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg" />
+  <link rel="stylesheet" href="/assets/katex/katex.min.css" />
+  <link rel="stylesheet" href="/assets/style.css" />
+  <script>
+    (function(){
+      var t = localStorage.getItem('theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+      document.documentElement.setAttribute('data-theme', t);
+    })();
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="/">
+        <img class="brand-icon" src="/assets/favicon.svg" alt="Linuxbo学习空间" />
+        <span>Linuxbo学习空间</span>
+      </a>
+      <nav class="nav-links" id="nav-links" aria-label="主导航">
+        <a href="/" class="">首页</a>
+        <a href="/categories/programming/" class="">编程</a>
+        <a href="/categories/ai/" class="">AI</a>
+        <a href="/categories/network/" class="">网络</a>
+        <a href="/categories/latex/" class="">LaTeX</a>
+        <a href="/archive/" class="active">归档</a>
+      </nav>
+      <div class="header-actions">
+        <button class="icon-btn" id="search-open-btn" type="button" aria-label="搜索文章">
+          <span>🔍 搜索</span>
+          <span class="kbd-hint">Ctrl K</span>
+        </button>
+        <button class="icon-btn square" id="theme-toggle" type="button" aria-label="切换主题">🌙</button>
+        <button class="icon-btn square mobile-menu-btn" id="mobile-menu-btn" type="button" aria-label="打开菜单">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="container">
+      
+<div class="breadcrumb"><a href="/">首页</a><span>/</span><span>归档</span></div>
+<h1 style="margin:0 0 8px">文章归档</h1>
+<p style="margin:0 0 24px;color:var(--text-secondary)">按时间线记录每一次学习与实践，共 4 篇。</p>
+
+<h2 class="archive-year">2026 年（4 篇）</h2>
+<ul class="archive-list">
+  <li class="archive-item">
+    <div class="archive-item-left">
+      <a class="cat-pill cat-programming" href="/categories/programming/">编程</a>
+      <a href="/posts/git-markdown-workflow/">Git 与 Markdown 高效学习工作流指南</a>
+    </div>
+    <span class="archive-date">2026-12-26</span>
+  </li>
+  <li class="archive-item">
+    <div class="archive-item-left">
+      <a class="cat-pill cat-network" href="/categories/network/">网络</a>
+      <a href="/posts/home-network-nas-basics/">家庭网络与 NAS 自托管入门：DNS、VLAN 与 Docker Compose</a>
+    </div>
+    <span class="archive-date">2026-12-26</span>
+  </li>
+  <li class="archive-item">
+    <div class="archive-item-left">
+      <a class="cat-pill cat-latex" href="/categories/latex/">LaTeX</a>
+      <a href="/posts/latex-math-cheatsheet/">LaTeX 常用数学公式速查手册</a>
+    </div>
+    <span class="archive-date">2026-12-26</span>
+  </li>
+  <li class="archive-item">
+    <div class="archive-item-left">
+      <a class="cat-pill cat-ai" href="/categories/ai/">AI</a>
+      <a href="/posts/llm-prompt-basics/">大语言模型（LLM）核心概念与 Prompt 工程入门</a>
+    </div>
+    <span class="archive-date">2026-12-26</span>
+  </li>
+</ul>
+
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>© 2026 Linuxbo学习空间 · 本地飞牛 NAS 自托管知识库</div>
+      <div><a href="https://github.com/fxchby/linuxbo-learning-space" target="_blank" rel="noopener">GitHub 仓库</a> · <a href="/archive/">文章归档</a></div>
+    </div>
+  </footer>
+
+  <div class="search-modal" id="search-modal" role="dialog" aria-modal="true" aria-label="站内搜索">
+    <div class="search-dialog">
+      <div class="search-input-wrap">
+        <span>🔍</span>
+        <input class="search-input" id="search-input" type="search" placeholder="搜索编程、AI、网络、LaTeX 笔记…" autocomplete="off" />
+        <span class="kbd-hint">ESC</span>
+      </div>
+      <div class="search-results" id="search-results"></div>
+    </div>
+  </div>
+
+  <script src="/assets/app.js"></script>
+</body>
+</html>

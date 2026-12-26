@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LaTeX · Linuxbo学习空间</title>
+  <meta name="description" content="数学公式排版、学术文档模板与实用宏包" />
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg" />
+  <link rel="stylesheet" href="/assets/katex/katex.min.css" />
+  <link rel="stylesheet" href="/assets/style.css" />
+  <script>
+    (function(){
+      var t = localStorage.getItem('theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+      document.documentElement.setAttribute('data-theme', t);
+    })();
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="/">
+        <img class="brand-icon" src="/assets/favicon.svg" alt="Linuxbo学习空间" />
+        <span>Linuxbo学习空间</span>
+      </a>
+      <nav class="nav-links" id="nav-links" aria-label="主导航">
+        <a href="/" class="">首页</a>
+        <a href="/categories/programming/" class="">编程</a>
+        <a href="/categories/ai/" class="">AI</a>
+        <a href="/categories/network/" class="">网络</a>
+        <a href="/categories/latex/" class="active">LaTeX</a>
+        <a href="/archive/" class="">归档</a>
+      </nav>
+      <div class="header-actions">
+        <button class="icon-btn" id="search-open-btn" type="button" aria-label="搜索文章">
+          <span>🔍 搜索</span>
+          <span class="kbd-hint">Ctrl K</span>
+        </button>
+        <button class="icon-btn square" id="theme-toggle" type="button" aria-label="切换主题">🌙</button>
+        <button class="icon-btn square mobile-menu-btn" id="mobile-menu-btn" type="button" aria-label="打开菜单">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="container">
+      
+<div class="breadcrumb"><a href="/">首页</a><span>/</span><span>LaTeX</span></div>
+<section class="hero">
+  <div class="hero-badge">∑ 专栏 · 1 篇文章</div>
+  <h1>LaTeX</h1>
+  <p>数学公式排版、学术文档模板与实用宏包</p>
+</section>
+<section class="post-list"><article class="post-card">
+  <div class="post-meta">
+    <a class="cat-pill cat-latex" href="/categories/latex/">LaTeX</a>
+    <span>2026-12-26</span>
+    <span>·</span>
+    <span>约 2 分钟</span>
+  </div>
+  <h3><a href="/posts/latex-math-cheatsheet/">LaTeX 常用数学公式速查手册</a></h3>
+  <p class="post-summary">涵盖行内公式、分数、微积分、矩阵、多行对齐方程的 LaTeX 常用语法与实时渲染示例。</p>
+  <div class="tag-row">
+    <span class="tag">#LaTeX</span><span class="tag">#KaTeX</span><span class="tag">#数学公式</span><span class="tag">#排版</span>
+  </div>
+</article></section>
+
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>© 2026 Linuxbo学习空间 · 本地飞牛 NAS 自托管知识库</div>
+      <div><a href="https://github.com/fxchby/linuxbo-learning-space" target="_blank" rel="noopener">GitHub 仓库</a> · <a href="/archive/">文章归档</a></div>
+    </div>
+  </footer>
+
+  <div class="search-modal" id="search-modal" role="dialog" aria-modal="true" aria-label="站内搜索">
+    <div class="search-dialog">
+      <div class="search-input-wrap">
+        <span>🔍</span>
+        <input class="search-input" id="search-input" type="search" placeholder="搜索编程、AI、网络、LaTeX 笔记…" autocomplete="off" />
+        <span class="kbd-hint">ESC</span>
+      </div>
+      <div class="search-results" id="search-results"></div>
+    </div>
+  </div>
+
+  <script src="/assets/app.js"></script>
+</body>
+</html>

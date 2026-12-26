@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>大语言模型（LLM）核心概念与 Prompt 工程入门 · Linuxbo学习空间</title>
+  <meta name="description" content="一文梳理 Token、上下文窗口、Temperature、RAG 与结构化提问的核心概念。" />
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg" />
+  <link rel="stylesheet" href="/assets/katex/katex.min.css" />
+  <link rel="stylesheet" href="/assets/style.css" />
+  <script>
+    (function(){
+      var t = localStorage.getItem('theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+      document.documentElement.setAttribute('data-theme', t);
+    })();
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="/">
+        <img class="brand-icon" src="/assets/favicon.svg" alt="Linuxbo学习空间" />
+        <span>Linuxbo学习空间</span>
+      </a>
+      <nav class="nav-links" id="nav-links" aria-label="主导航">
+        <a href="/" class="">首页</a>
+        <a href="/categories/programming/" class="">编程</a>
+        <a href="/categories/ai/" class="active">AI</a>
+        <a href="/categories/network/" class="">网络</a>
+        <a href="/categories/latex/" class="">LaTeX</a>
+        <a href="/archive/" class="">归档</a>
+      </nav>
+      <div class="header-actions">
+        <button class="icon-btn" id="search-open-btn" type="button" aria-label="搜索文章">
+          <span>🔍 搜索</span>
+          <span class="kbd-hint">Ctrl K</span>
+        </button>
+        <button class="icon-btn square" id="theme-toggle" type="button" aria-label="切换主题">🌙</button>
+        <button class="icon-btn square mobile-menu-btn" id="mobile-menu-btn" type="button" aria-label="打开菜单">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="container">
+      
+<div class="breadcrumb">
+  <a href="/">首页</a><span>/</span>
+  <a href="/categories/ai/">AI</a><span>/</span>
+  <span>大语言模型（LLM）核心概念与 Prompt 工程入门</span>
+</div>
+<div class="article-layout">
+  <article>
+    <header class="article-header">
+      <div class="post-meta">
+        <a class="cat-pill cat-ai" href="/categories/ai/">AI</a>
+        <span>发布于 2026-12-26</span>
+        <span>·</span>
+        <span>约 2 分钟阅读</span>
+      </div>
+      <h1>大语言模型（LLM）核心概念与 Prompt 工程入门</h1>
+      <div class="tag-row">
+        <span class="tag">#LLM</span><span class="tag">#Prompt</span><span class="tag">#AI入门</span>
+      </div>
+    </header>
+    <div class="prose">
+      <h2 id="核心基础概念">核心基础概念</h2>
+<table>
+<thead>
+<tr>
+<th align="left">概念</th>
+<th align="left">通俗理解</th>
+<th align="left">实战注意点</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left"><strong>Token</strong></td>
+<td align="left">模型处理文本的最小“切块”单位（约 1~2 个汉字或 0.75 个英文词）</td>
+<td align="left">决定上下文长度限制与 API 计费</td>
+</tr>
+<tr>
+<td align="left"><strong>Context Window</strong></td>
+<td align="left">模型单次对话能“记住”的最大信息量</td>
+<td align="left">对话太长时及时总结或开新会话</td>
+</tr>
+<tr>
+<td align="left"><strong>Temperature</strong></td>
+<td align="left">控制输出随机性的参数（0 ~ 1+）</td>
+<td align="left">写代码/做总结用低温（0~0.3），头脑风暴用高温（0.7+）</td>
+</tr>
+<tr>
+<td align="left"><strong>RAG（检索增强生成）</strong></td>
+<td align="left">先从个人知识库检索资料，再交给模型回答</td>
+<td align="left">有效降低“幻觉”，适合个人笔记问答</td>
+</tr>
+</tbody></table>
+<h2 id="好-prompt-的四要素框架">好 Prompt 的四要素框架</h2>
+<p>想让 AI 一次给出高质量回答，可以套用 <strong>角色 + 任务 + 约束 + 输出格式</strong>：</p>
+<div class="code-block">
+  <div class="code-header">
+    <span>text</span>
+    <button class="copy-btn" type="button">复制</button>
+  </div>
+  <pre><code class="hljs language-text">【角色】你是一名耐心的计算机与网络导师。
+【任务】用通俗易懂的语言解释什么是 DNS 解析流程。
+【约束】面向零基础学习者，避免堆砌未解释的术语，举例说明。
+【格式】使用「核心概念 → 一步步流程 → 常见排查命令」三段式 Markdown 输出。</code></pre>
+</div>
+<h2 id="理解注意力机制的直觉公式">理解注意力机制的直觉公式</h2>
+<p>Transformer 架构的核心是缩放点积注意力（Scaled Dot-Product Attention）：</p>
+<div class="math-display"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mtext>Attention</mtext><mo stretchy="false">(</mo><mi>Q</mi><mo separator="true">,</mo><mi>K</mi><mo separator="true">,</mo><mi>V</mi><mo stretchy="false">)</mo><mo>=</mo><mtext>softmax</mtext><mrow><mo fence="true">(</mo><mfrac><mrow><mi>Q</mi><msup><mi>K</mi><mi mathvariant="normal">⊤</mi></msup></mrow><msqrt><msub><mi>d</mi><mi>k</mi></msub></msqrt></mfrac><mo fence="true">)</mo></mrow><mi>V</mi></mrow><annotation encoding="application/x-tex">\text{Attention}(Q, K, V) = \text{softmax}\left(\frac{QK^\top}{\sqrt{d_k}}\right)V</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord text"><span class="mord">Attention</span></span><span class="mopen">(</span><span class="mord mathnormal">Q</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.0715em;">K</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.2222em;">V</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:2.4761em;vertical-align:-0.95em;"></span><span class="mord text"><span class="mord">softmax</span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="minner"><span class="mopen delimcenter" style="top:0em;"><span class="delimsizing size3">(</span></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.5261em;"><span style="top:-2.2528em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord sqrt"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.8572em;"><span class="svg-align" style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord" style="padding-left:0.833em;"><span class="mord"><span class="mord mathnormal">d</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.0315em;">k</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span><span style="top:-2.8172em;"><span class="pstrut" style="height:3em;"></span><span class="hide-tail" style="min-width:0.853em;height:1.08em;"><svg xmlns="http://www.w3.org/2000/svg" width="400em" height="1.08em" viewBox="0 0 400000 1080" preserveAspectRatio="xMinYMin slice"><path d="M95,702
+c-2.7,0,-7.17,-2.7,-13.5,-8c-5.8,-5.3,-9.5,-10,-9.5,-14
+c0,-2,0.3,-3.3,1,-4c1.3,-2.7,23.83,-20.7,67.5,-54
+c44.2,-33.3,65.8,-50.3,66.5,-51c1.3,-1.3,3,-2,5,-2c4.7,0,8.7,3.3,12,10
+s173,378,173,378c0.7,0,35.3,-71,104,-213c68.7,-142,137.5,-285,206.5,-429
+c69,-144,104.5,-217.7,106.5,-221
+l0 -0
+c5.3,-9.3,12,-14,20,-14
+H400000v40H845.2724
+s-225.272,467,-225.272,467s-235,486,-235,486c-2.7,4.7,-9,7,-19,7
+c-6,0,-10,-1,-12,-3s-194,-422,-194,-422s-65,47,-65,47z
+M834 80h400000v40h-400000z"/></svg></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.1828em;"><span></span></span></span></span></span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord mathnormal">Q</span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0715em;">K</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8491em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">⊤</span></span></span></span></span></span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.93em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mclose delimcenter" style="top:0em;"><span class="delimsizing size3">)</span></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.2222em;">V</span></span></span></span></span></div>
+<p>其中 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Q</mi></mrow><annotation encoding="application/x-tex">Q</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8778em;vertical-align:-0.1944em;"></span><span class="mord mathnormal">Q</span></span></span></span>（Query）、<span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>K</mi></mrow><annotation encoding="application/x-tex">K</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0715em;">K</span></span></span></span>（Key）、<span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>V</mi></mrow><annotation encoding="application/x-tex">V</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.2222em;">V</span></span></span></span>（Value）分别表示查询、键与值矩阵，<span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>d</mi><mi>k</mi></msub></mrow><annotation encoding="application/x-tex">d_k</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8444em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal">d</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.0315em;">k</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span> 是键向量的维度，除以 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msqrt><msub><mi>d</mi><mi>k</mi></msub></msqrt></mrow><annotation encoding="application/x-tex">\sqrt{d_k}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1.04em;vertical-align:-0.1828em;"></span><span class="mord sqrt"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.8572em;"><span class="svg-align" style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord" style="padding-left:0.833em;"><span class="mord"><span class="mord mathnormal">d</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.0315em;">k</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span><span style="top:-2.8172em;"><span class="pstrut" style="height:3em;"></span><span class="hide-tail" style="min-width:0.853em;height:1.08em;"><svg xmlns="http://www.w3.org/2000/svg" width="400em" height="1.08em" viewBox="0 0 400000 1080" preserveAspectRatio="xMinYMin slice"><path d="M95,702
+c-2.7,0,-7.17,-2.7,-13.5,-8c-5.8,-5.3,-9.5,-10,-9.5,-14
+c0,-2,0.3,-3.3,1,-4c1.3,-2.7,23.83,-20.7,67.5,-54
+c44.2,-33.3,65.8,-50.3,66.5,-51c1.3,-1.3,3,-2,5,-2c4.7,0,8.7,3.3,12,10
+s173,378,173,378c0.7,0,35.3,-71,104,-213c68.7,-142,137.5,-285,206.5,-429
+c69,-144,104.5,-217.7,106.5,-221
+l0 -0
+c5.3,-9.3,12,-14,20,-14
+H400000v40H845.2724
+s-225.272,467,-225.272,467s-235,486,-235,486c-2.7,4.7,-9,7,-19,7
+c-6,0,-10,-1,-12,-3s-194,-422,-194,-422s-65,47,-65,47z
+M834 80h400000v40h-400000z"/></svg></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.1828em;"><span></span></span></span></span></span></span></span></span> 用于防止点积数值过大导致 softmax 梯度消失。</p>
+<blockquote>
+<p><strong>学习心法</strong>：把 AI 当成“随时在线的结对导师”——先让它讲清原理，再亲手验证，最后把验证过的结论沉淀到本学习空间。</p>
+</blockquote>
+
+    </div>
+    
+<nav class="post-nav" aria-label="相邻文章">
+  <div></div>
+  <a class="post-nav-card next" href="/posts/latex-math-cheatsheet/"><span>下一篇 →</span><strong>LaTeX 常用数学公式速查手册</strong></a>
+</nav>
+  </article>
+  <aside class="toc-sidebar" aria-label="文章目录">
+  <div class="toc-title">本页目录</div>
+  <ul class="toc-list">
+    <li class="level-2"><a href="#%E6%A0%B8%E5%BF%83%E5%9F%BA%E7%A1%80%E6%A6%82%E5%BF%B5">核心基础概念</a></li>
+    <li class="level-2"><a href="#%E5%A5%BD-prompt-%E7%9A%84%E5%9B%9B%E8%A6%81%E7%B4%A0%E6%A1%86%E6%9E%B6">好 Prompt 的四要素框架</a></li>
+    <li class="level-2"><a href="#%E7%90%86%E8%A7%A3%E6%B3%A8%E6%84%8F%E5%8A%9B%E6%9C%BA%E5%88%B6%E7%9A%84%E7%9B%B4%E8%A7%89%E5%85%AC%E5%BC%8F">理解注意力机制的直觉公式</a></li>
+  </ul>
+</aside>
+</div>
+
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>© 2026 Linuxbo学习空间 · 本地飞牛 NAS 自托管知识库</div>
+      <div><a href="https://github.com/fxchby/linuxbo-learning-space" target="_blank" rel="noopener">GitHub 仓库</a> · <a href="/archive/">文章归档</a></div>
+    </div>
+  </footer>
+
+  <div class="search-modal" id="search-modal" role="dialog" aria-modal="true" aria-label="站内搜索">
+    <div class="search-dialog">
+      <div class="search-input-wrap">
+        <span>🔍</span>
+        <input class="search-input" id="search-input" type="search" placeholder="搜索编程、AI、网络、LaTeX 笔记…" autocomplete="off" />
+        <span class="kbd-hint">ESC</span>
+      </div>
+      <div class="search-results" id="search-results"></div>
+    </div>
+  </div>
+
+  <script src="/assets/app.js"></script>
+</body>
+</html>
